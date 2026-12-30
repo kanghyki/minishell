@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/24 02:42:38 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/25 17:25:22 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,25 +35,34 @@ char	*ft_get_cdstr(t_argument *arg)
 	return (cdstr);
 }
 
+static void	ft_env_insert_path(t_env_root *env, char *key, char *pa_path)
+{
+	if (pa_path != NULL)
+		ft_env_insert(env, ft_strdup(key), pa_path);
+}
+
 void	ft_execute_cd(t_argument *arg, int is_parent)
 {
-	char		*cdstr;
-	int			rst;
+	char	*cdstr;
+	char	*pa_old;
 
 	cdstr = ft_get_cdstr(arg);
+	if (cdstr == NULL && arg->pa_argument[1] == NULL)
+		return (ft_error(CD_NO_SET, ft_strdup("HOME"), is_parent));
 	if (cdstr == NULL)
-		return ;
-	ft_env_insert(arg->env, ft_strdup("OLDPWD"), getcwd(NULL, 0));
-	rst = chdir(cdstr);
-	if (rst == -1)
+		return (ft_error(CD_NO_SET, ft_strdup("OLDPWD"), is_parent));
+	pa_old = getcwd(NULL, 0);
+	if (chdir(cdstr) == -1)
 	{
-		if (errno == 20)
+		free(pa_old);
+		if (errno == ENOTDIR)
 			return (ft_error(CD_NOT_DIR, (void *)cdstr, is_parent));
 		return (ft_error(CD_NO_DIR, (void *)cdstr, is_parent));
 	}
 	free(cdstr);
-	ft_env_insert(arg->env, ft_strdup("PWD"), getcwd(NULL, 0));
+	ft_env_insert_path(arg->env, "OLDPWD", pa_old);
+	ft_env_insert_path(arg->env, "PWD", getcwd(NULL, 0));
 	if (is_parent == 0)
-		exit(g_exit);
+		exit(0);
 	g_exit = 0;
 }
