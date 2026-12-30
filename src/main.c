@@ -34,6 +34,7 @@ int	main(int argc, char **argv, char **env)
 			ft_system(arg);
 			ft_free_argument(arg);
 		}
+		unlink(F_HEREDOC);
 		ft_set_noecho();
 		read_line = ft_readline();
 	}
