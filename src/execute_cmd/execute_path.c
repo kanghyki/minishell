@@ -6,7 +6,7 @@
 /*   By: jokang <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/25 16:31:09 by jokang            #+#    #+#             */
-/*   Updated: 2022/06/25 17:15:49 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,32 +24,40 @@ int	ft_execute_nopath(t_argument *arg, char *pa_path)
 	return (0);
 }
 
-void	ft_find_dir_pos(char *command, char **pa_directories, int *p)
+static bool	ft_is_in_dir(char *command, char *path)
 {
 	struct dirent	*ent;
 	DIR				*dir;
-	int				i;
+	bool			is_found;
+
+	dir = opendir(path);
+	if (dir == NULL)
+		return (false);
+	is_found = false;
+	ent = readdir(dir);
+	while (ent != NULL && is_found == false)
+	{
+		if (ft_strcmp(command, ent->d_name) == 0)
+			is_found = true;
+		ent = readdir(dir);
+	}
+	closedir(dir);
+	return (is_found);
+}
+
+void	ft_find_dir_pos(char *command, char **pa_directories, int *p)
+{
+	int	i;
 
 	i = 0;
 	while (pa_directories[i] != NULL)
 	{
-		dir = opendir(pa_directories[i]);
-		if (dir != NULL)
+		if (ft_is_in_dir(command, pa_directories[i]) == true)
 		{
-			ent = readdir(dir);
-			while (ent != NULL)
-			{
-				if (ft_strcmp(command, ent->d_name) == 0)
-					*p = i;
-				ent = readdir(dir);
-			}
-			closedir(dir);
-		}
-		else
+			*p = i;
 			return ;
-		i++;
-		if (*p > 0)
-			break ;
+		}
+		++i;
 	}
 }
 
