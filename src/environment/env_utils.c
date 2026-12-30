@@ -28,6 +28,16 @@ bool	ft_is_key_char(char c)
 	return (ft_isalnum(c) != 0 || c == '_');
 }
 
+/* checks the KEY part of "KEY" or "KEY=VALUE" */
+bool	ft_is_valid_key(char *str)
+{
+	if (ft_is_key_char(*str) == false || ft_isdigit(*str) != 0)
+		return (false);
+	while (ft_is_key_char(*str) == true)
+		++str;
+	return (*str == '\0' || *str == '=');
+}
+
 char	*ft_extract_key_from_str(char *str)
 {
 	char	*s_pos;
@@ -44,11 +54,4 @@ char	*ft_extract_value_from_str(char *str)
 		++str;
 	++str;
 	return (ft_strdup(str));
-}
-
-void	ft_free_env_node(t_env *node)
-{
-	free(node->pa_key);
-	free(node->pa_value);
-	free(node);
 }

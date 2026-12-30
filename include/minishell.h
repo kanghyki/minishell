@@ -310,9 +310,9 @@ void		lx_store_str(t_lexer *lexer);
  */ /* src/environment/env_utils.c */
 bool		ft_is_dictionary(char *str);
 bool		ft_is_key_char(char c);
+bool		ft_is_valid_key(char *str);
 char		*ft_extract_key_from_str(char *str);
 char		*ft_extract_value_from_str(char *str);
-void		ft_free_env_node(t_env *node);
 
 /* src/environment/environment_bst/env_cpy.c */
 t_env_root	*ft_dpenv_to_bstenv(char **env);
@@ -322,6 +322,7 @@ void		ft_remove_copy_env(char **env);
 /* src/environment/environment_bst/env_bst_init.c */
 t_env_root	*ft_init_env_root(void);
 t_env		*ft_init_env_node(char *key, char *value);
+void		ft_free_env_node(t_env *node);
 
 /* src/environment/environment_bst/env_bst_insert.c */
 void		ft_env_insert(t_env_root *root, char *key, char *value);

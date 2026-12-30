@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/17 09:15:32 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/25 11:31:17 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,11 @@ t_env	*ft_init_env_node(char *key, char *value)
 	node->pa_key = key;
 	node->pa_value = value;
 	return (node);
+}
+
+void	ft_free_env_node(t_env *node)
+{
+	free(node->pa_key);
+	free(node->pa_value);
+	free(node);
 }

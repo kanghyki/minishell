@@ -6,37 +6,43 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/24 02:35:28 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/24 16:31:34 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
 static void	ft_execute_export_print_env(t_env *root_node);
-static int	ft_check_export_valid(char *key);
+static int	ft_export_key(t_env_root *env, char *str);
 
 void	ft_execute_export(t_argument *arg, int is_parent)
 {
-	int			idx;
-	char		*key;
-	char		*value;
+	int	idx;
+	int	status;
 
-	idx = 1;
-	if (arg->pa_argument[idx] == NULL)
+	status = 0;
+	if (arg->pa_argument[1] == NULL)
 		ft_execute_export_print_env(arg->env->root);
-	else
-	{
-		while (arg->pa_argument[idx + 1] != NULL)
-			++idx;
-		if (ft_check_export_valid(arg->pa_argument[idx]) == false)
-			return (ft_error(EXPORT_INVALID, arg->pa_argument[idx], is_parent));
-		key = ft_extract_key_from_str(arg->pa_argument[idx]);
-		value = ft_extract_value_from_str(arg->pa_argument[idx]);
-		ft_env_insert(arg->env, key, value);
-	}
+	idx = 0;
+	while (arg->pa_argument[++idx] != NULL)
+		if (ft_export_key(arg->env, arg->pa_argument[idx]) != 0)
+			status = 1;
 	if (is_parent == false)
-		exit(0);
-	g_exit = 0;
+		exit(status);
+	g_exit = status;
+}
+
+static int	ft_export_key(t_env_root *env, char *str)
+{
+	if (ft_is_valid_key(str) == false)
+	{
+		ft_error(EXPORT_INVALID, str, true);
+		return (1);
+	}
+	if (ft_is_dictionary(str) == true)
+		ft_env_insert(env, ft_extract_key_from_str(str), \
+				ft_extract_value_from_str(str));
+	return (0);
 }
 
 static void	ft_execute_export_print_env(t_env *root_node)
@@ -46,20 +52,4 @@ static void	ft_execute_export_print_env(t_env *root_node)
 	ft_execute_export_print_env(root_node->left);
 	printf("declare -x %s=\"%s\"\n", root_node->pa_key, root_node->pa_value);
 	ft_execute_export_print_env(root_node->right);
-}
-
-static int	ft_check_export_valid(char *key)
-{
-	int	i;
-
-	i = 0;
-	while (key[i] != '\0')
-	{
-		if (i != 0 && key[i] == '=')
-			break ;
-		if (ft_isalnum(key[i]) == false && key[i] != '_')
-			return (0);
-		++i;
-	}
-	return (1);
 }
