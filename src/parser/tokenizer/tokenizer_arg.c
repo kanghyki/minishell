@@ -45,7 +45,8 @@ void	tk_replace_home(t_lexer *lexer)
 	t_env	*node;
 
 	lx_read(lexer);
-	if (lx_chr(lexer) == '/' || ft_strchr(M_SPACE, lx_chr(lexer)) != NULL)
+	if (lexer->pa_str == NULL && (lx_chr(lexer) == '/' \
+			|| ft_strchr(M_SPACE, lx_chr(lexer)) != NULL))
 	{
 		node = ft_env_search(lx_env(lexer), ft_strdup("HOME"));
 		if (node != NULL)
@@ -61,6 +62,7 @@ void	tk_quote(t_lexer *lexer)
 	char	quote;
 
 	quote = lx_chr(lexer);
+	lexer->pa_str = ft_merge_str(lexer->pa_str, ft_strdup(""));
 	lx_read(lexer);
 	lx_set_pos(lexer);
 	while (lx_chr(lexer) != '\0')
