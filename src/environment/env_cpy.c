@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/24 07:22:45 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/25 19:19:49 by jokang           ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,6 @@ char	**ft_bstenv_to_dpenv(t_env_root *root)
 	char	**env;
 	int		idx;
 
-	if (root->size == 0)
-		return (NULL);
 	env = (char **)malloc_safe(sizeof(char *) * (root->size + 1));
 	env[root->size] = 0;
 	idx = 0;
