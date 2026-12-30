@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/23 03:25:58 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/25 19:48:01 by jokang           ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,8 +84,7 @@ void	p_replace_env_heredoc(char **str, char **dst, t_env_root *env)
 		return ;
 	}
 	spos = *str;
-	while (*(*str) != '\0' && *(*str) != '=' && *(*str) != '\n'
-		&& ft_strchr(M_SEP, *(*str)) == NULL)
+	while (ft_is_key_char(*(*str)) == true)
 		++(*str);
 	if ((*str - spos) > 0)
 	{

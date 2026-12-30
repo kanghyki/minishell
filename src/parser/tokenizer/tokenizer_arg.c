@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/16 15:51:20 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/25 11:36:03 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,7 @@ void	tk_replace_env(t_lexer *lexer)
 		return ;
 	}
 	lx_set_pos(lexer);
-	while (lx_chr(lexer) != '\0'
-		&& lx_chr(lexer) != '=' && lx_chr(lexer) != '\n'
-		&& ft_strchr(M_SEP, lx_chr(lexer)) == NULL)
+	while (ft_is_key_char(lx_chr(lexer)) == true)
 		lx_read(lexer);
 	if ((lx_ptr(lexer) - lx_get_pos(lexer)) > 0)
 	{

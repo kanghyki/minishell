@@ -6,7 +6,7 @@
 /*   By: jokang <jokang@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/15 17:57:29 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/24 07:26:04 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,11 @@ bool	ft_is_dictionary(char *str)
 		++str;
 	}
 	return (0);
+}
+
+bool	ft_is_key_char(char c)
+{
+	return (ft_isalnum(c) != 0 || c == '_');
 }
 
 char	*ft_extract_key_from_str(char *str)

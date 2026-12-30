@@ -309,6 +309,7 @@ void		lx_store_str(t_lexer *lexer);
  * #########################################################
  */ /* src/environment/env_utils.c */
 bool		ft_is_dictionary(char *str);
+bool		ft_is_key_char(char c);
 char		*ft_extract_key_from_str(char *str);
 char		*ft_extract_value_from_str(char *str);
 void		ft_free_env_node(t_env *node);
