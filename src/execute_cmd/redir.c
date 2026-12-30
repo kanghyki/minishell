@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/24 11:38:39 by jokang            #+#    #+#             */
-/*   Updated: 2022/07/04 20:01:58 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,8 @@ pid_t	ft_execute_redir(t_argument **arg, int state, t_pipes *pipes)
 		if (ft_set_redir(&redir, redir.redir_arg) == true)
 		{
 			temp = ft_get_sorted_command(redir.redir_arg, arg);
+			if (temp.pa_argument[COMMAND_POSITION] == NULL)
+				exit(0);
 			ft_execute(&temp, false);
 		}
 	}

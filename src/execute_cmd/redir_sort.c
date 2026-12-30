@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/24 12:08:42 by jokang            #+#    #+#             */
-/*   Updated: 2022/07/04 20:02:30 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	ft_get_gt_variable(t_argument *p, t_lst *list_arg, char **gt_file)
 
 	len = ft_get_length_2d_arr(p->pa_argument);
 	i = 0;
-	if (len == 1)
+	if (len > 0)
 	{
 		*gt_file = p->pa_argument[i];
 	}

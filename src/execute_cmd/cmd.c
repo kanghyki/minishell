@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/25 16:53:50 by jokang            #+#    #+#             */
-/*   Updated: 2022/07/04 20:03:03 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,6 @@
 
 void	ft_system(t_argument *argument)
 {
-	char	*command;
-
-	if (argument->pa_argument[COMMAND_POSITION] == NULL)
-	{
-		argument = argument->next;
-		command = ft_strdup(argument->pa_argument[COMMAND_POSITION]);
-		ft_error(EXE_NO_DIR, command, true);
-		free(command);
-		return ;
-	}
 	while (argument != NULL)
 	{
 		if (argument->next_token_type == EOL)
