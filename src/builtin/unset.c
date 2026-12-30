@@ -6,41 +6,31 @@
 /*   By: jokang <jokang@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/24 02:39:45 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/07/04 16:08:25 by jokang           ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-static int	ft_check_unset_vaild(char *key);
-
 void	ft_execute_unset(t_argument *arg, int is_parent)
 {
-	int			idx;
+	int	idx;
+	int	status;
 
-	idx = 1;
-	if (arg->pa_argument[idx] == NULL)
-		return ;
-	while (arg->pa_argument[idx + 1] != NULL)
-		++idx;
-	if (ft_check_unset_vaild(arg->pa_argument[idx]) == false)
-		return (ft_error(UNSET_INVALID, arg->pa_argument[idx], is_parent));
-	ft_env_delete(arg->env, ft_strdup(arg->pa_argument[idx]));
-	if (is_parent == false)
-		exit(0);
-	g_exit = 0;
-}
-
-static int	ft_check_unset_vaild(char *key)
-{
-	int	i;
-
-	i = 0;
-	while (key[i] != '\0')
+	status = 0;
+	idx = 0;
+	while (arg->pa_argument[++idx] != NULL)
 	{
-		if (ft_isalnum(key[i]) == false && key[i] != '_')
-			return (0);
-		++i;
+		if (ft_is_valid_key(arg->pa_argument[idx]) == false
+			|| ft_is_dictionary(arg->pa_argument[idx]) == true)
+		{
+			ft_error(UNSET_INVALID, arg->pa_argument[idx], true);
+			status = 1;
+		}
+		else
+			ft_env_delete(arg->env, ft_strdup(arg->pa_argument[idx]));
 	}
-	return (1);
+	if (is_parent == false)
+		exit(status);
+	g_exit = status;
 }
