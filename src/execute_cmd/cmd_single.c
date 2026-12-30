@@ -6,7 +6,7 @@
 /*   By: jokang <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/25 16:53:59 by jokang            #+#    #+#             */
-/*   Updated: 2022/06/25 17:15:36 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,10 @@ void	ft_wait_child(pid_t child_pid)
 	while (true)
 	{
 		pid = waitpid(-1, &status, 0);
-		if (pid == child_pid)
-			g_exit = (status >> 8);
+		if (pid == child_pid && WIFSIGNALED(status))
+			g_exit = 128 + WTERMSIG(status);
+		else if (pid == child_pid)
+			g_exit = WEXITSTATUS(status);
 		else if (pid == -1)
 			break ;
 	}
