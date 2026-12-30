@@ -6,7 +6,7 @@
 /*   By: jokang <jokang@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/24 00:57:21 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/25 19:31:30 by jokang           ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,9 +54,11 @@ int	ft_exe_error(int error_code, void *info)
 		ft_putstr_fd("command not found\n", 2);
 		return (127);
 	}
-	else if (error_code == EXE_NO_DIR)
+	else if (error_code == EXE_NO_DIR || error_code == EXE_NO_FILE)
 	{
 		ft_putstr_fd("No such file or directory\n", 2);
+		if (error_code == EXE_NO_FILE)
+			return (127);
 		return (1);
 	}
 	else if (error_code == EXE_PERMISSION)

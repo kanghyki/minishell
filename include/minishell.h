@@ -124,6 +124,7 @@ enum e_err_code {
 	EXE_MIN,
 	EXE_CMD_NOT,
 	EXE_NO_DIR,
+	EXE_NO_FILE,
 	EXE_PERMISSION,
 	EXE_MAX
 };
@@ -402,7 +403,7 @@ int			ft_get_length_2d_arr(char **array);
 /* src/execute_cmd/execute.c */
 void		ft_execute(t_argument *argument, int is_parent);
 int			ft_execute_path(t_argument *arg);
-void		ft_execute_error(char *command, int is_parent);
+void		ft_execute_error(char *command, int is_found, int is_parent);
 
 /* src/execute_cmd/execute_path.c */
 int			ft_execute_nopath(t_argument *arg, char *pa_path);
