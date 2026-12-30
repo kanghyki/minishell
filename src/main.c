@@ -46,6 +46,7 @@ static void	ft_init_minishell(t_env_root **rnv, char **env, int ac, char **av)
 {
 	(void)ac;
 	(void)av;
+	setlocale(LC_CTYPE, "");
 	signal(SIGINT, ft_sigint);
 	signal(SIGQUIT, ft_sigquit);
 	ft_set_noecho();

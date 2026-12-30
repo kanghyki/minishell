@@ -6,7 +6,7 @@
 /*   By: kanghyki <kanghyki@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/24 19:29:45 by kanghyki          #+#    #+#             */
-/*   Updated: 2022/06/24 19:31:16 by kanghyki         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:28:13 by kanghyki         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ char	*ft_readline(void)
 		pa_path = ft_strdup("Undefined");
 	else
 		pa_path = ft_replace_cur_dir(pa_path);
-	pa_path = ft_merge_str(ft_strdup(" \033[1;33m"), pa_path);
-	pa_path = ft_merge_str(pa_path, ft_strdup("\033[0;0m "));
+	pa_path = ft_merge_str(ft_strdup(DIR_READ), pa_path);
 	pa_path = ft_merge_str(strdup(STT_READ), pa_path);
 	pa_path = ft_merge_str(pa_path, strdup(END_READ));
 	read_line = readline(pa_path);

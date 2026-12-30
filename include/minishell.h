@@ -20,6 +20,7 @@
 # include <sys/wait.h>
 # include <dirent.h>
 # include <errno.h>
+# include <locale.h>
 # include <signal.h>
 # include <readline/readline.h>
 # include <readline/history.h>
@@ -44,8 +45,10 @@
                                                     \n\
                                                     \n"
 
-# define STT_READ "\033[1;34m❯ \033[0;0m\033[1;35mminishell\033[0;0m"
-# define END_READ "\033[1;32m$\033[0;0m "
+/* \001 and \002 tell readline that the bytes between them take no width */
+# define STT_READ "\001\033[1;34m\002❯ \001\033[1;35m\002minishell"
+# define DIR_READ " \001\033[1;33m\002"
+# define END_READ " \001\033[1;32m\002$\001\033[0;0m\002 "
 
 /* PIPE */
 # define PIPE_READ (0)
